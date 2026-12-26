@@ -12,8 +12,14 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.8'
-      - run: gradle build --no-daemon
+      - name: Extract original source
+        run: |
+          mkdir -p source
+          tar -xzf FontStudio-1.20.1-source.tar.gz -C source --strip-components=1
+      - name: Build mod
+        working-directory: source
+        run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: fontstudio-jar
-          path: build/libs/*.jar
+          name: fontstudio-forge-1.20.1
+          path: source/build/libs/*.jar
